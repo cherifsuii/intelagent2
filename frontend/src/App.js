@@ -36,8 +36,8 @@ function App() {
 
     try {
       const tickerString = tickers.join(',');
-      // The proxy in package.json will forward this to the Flask backend
-      const response = await fetch(`/api/data?tickers=${tickerString}`);
+      const API_URL = process.env.REACT_APP_API_URL || ''; // Fallback for local dev proxy
+      const response = await fetch(`${API_URL}/api/data?tickers=${tickerString}`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }

@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, request
 import requests
 import time
+import os
 
 app = Flask(__name__)
 
@@ -18,8 +19,8 @@ def is_cache_valid(cache_entry):
 def hello_world():
     return 'Hello, from Flask!'
 
-# IMPORTANT: Replace with your real Alpha Vantage API key
-ALPHA_VANTAGE_API_KEY = "YOUR_API_KEY"
+# API Key is now read from an environment variable for security
+ALPHA_VANTAGE_API_KEY = os.environ.get("ALPHA_VANTAGE_API_KEY")
 ALPHA_VANTAGE_URL = 'https://www.alphavantage.co/query'
 
 @app.route('/api/data')
